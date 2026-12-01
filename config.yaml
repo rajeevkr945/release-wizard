@@ -1,0 +1,49 @@
+build:
+  repo_root: /home/rajeev/Documents/systart/latest_systart/sysg_gp5g
+  cubeide_path: /opt/st/stm32cubeide_1.19.0/stm32cubeide
+  configuration: Debug
+  build_script: build_production.sh
+  postbuild_script: gp5_postbuild.sh
+  bootloader_addr: '0x08000000'
+  metadata_addr: '0x08010000'
+  app_start_addr: '0x08010200'
+  app_version_addr: '0x08010500'
+  app_version_magic: '0x47503547'
+  forbidden_macros:
+  - CONFIG_YMODEM_TRANSFER
+hooks:
+  pre_build_patches:
+  - path: bootloader_Fix.patch
+    enabled: true
+    description: Fix Linux case-sensitive includes & GCC pointer casts in GP5_Bootloader
+  - path: buildScriptChanges.patch
+    enabled: true
+    description: Use Linux postbuild commands in GP5_Firmware/.cproject
+  pre_build_scripts: []
+  post_build_scripts: []
+  auto_revert_patches: true
+lint:
+  max_subject_length: 72
+  max_body_line_length: 72
+  require_change_id: true
+  require_refs: true
+  allow_tbd_in_test_release: true
+  allowed_types:
+  - Development
+  - BugFix
+  - Release
+packaging:
+  variant_suffix: BGA
+  smb_share_root: /run/user/1000/gvfs/smb-share:server=192.168.5.230,share=gp5_server/Firmwares
+  smb_uri: smb://192.168.5.230/gp5_server/Firmwares
+  customer_folder_pattern: GP5_Firmware_{ver_underscore}
+  test_folder_pattern: GP5_Firmware_{ver_underscore}_{variant}
+  local_staging_root: staging
+release_notes:
+  base_docx_override: ''
+  libreoffice_bin: libreoffice
+  open_command: xdg-open
+mail:
+  recipient: Michael
+  gitlab_package_link: GP5_Firmware_{ver_underscore}
+  gitlab_source_link: iCU-GP5-Firmware
